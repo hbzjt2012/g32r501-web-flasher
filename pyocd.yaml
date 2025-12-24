@@ -1,0 +1,27 @@
+# pyOCD 配置文件 for G32R501
+# 使用官方 target 配置 (g32r501dxx)
+
+# 目标设置 - 使用官方 g32r501dxx target
+target_override: g32r501dxx
+
+# SWD 频率
+frequency: 8000000  # 8MHz
+
+# 会话设置
+session:
+  enable_multicore_debug: true  # 启用双核调试
+  persist: true                 # 保持会话
+
+# 复位设置
+reset_type: sw
+
+# Flash 编程设置
+chip_erase: sector  # 使用扇区擦除
+
+# 日志级别
+logging:
+  pyocd.coresight: INFO
+  pyocd.core: INFO  
+  pyocd.flash: INFO
+  pyocd.board: INFO
+  pyocd.target: INFO
